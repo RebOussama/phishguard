@@ -1,0 +1,70 @@
+{
+  "best_model": "XGBoost",
+  "version": "1.0.0",
+  "features": [
+    "having_IP_Address",
+    "URL_Length",
+    "Shortining_Service",
+    "having_At_Symbol",
+    "double_slash_redirecting",
+    "Prefix_Suffix",
+    "having_Sub_Domain",
+    "SSLfinal_State",
+    "Domain_registeration_length",
+    "Favicon",
+    "port",
+    "HTTPS_token",
+    "Request_URL",
+    "URL_of_Anchor",
+    "Links_in_tags",
+    "SFH",
+    "Submitting_to_email",
+    "Abnormal_URL",
+    "Redirect",
+    "age_of_domain",
+    "DNSRecord",
+    "web_traffic",
+    "Page_Rank",
+    "Google_Index",
+    "Links_pointing_to_page",
+    "Statistical_report"
+  ],
+  "n_features": 26,
+  "dropped_features": [
+    "RightClick",
+    "popUpWidnow",
+    "Iframe",
+    "on_mouseover"
+  ],
+  "label_encoding": {
+    "0": "Phishing",
+    "1": "Legitimate"
+  },
+  "xgboost": {
+    "version": "1.0.0",
+    "accuracy": 0.9573,
+    "precision": 0.9381,
+    "recall": 0.968,
+    "f1": 0.9528,
+    "auc_roc": 0.9925,
+    "fpr": 0.0513
+  },
+  "random_forest": {
+    "version": "1.0.0",
+    "accuracy": 0.9695,
+    "precision": 0.9595,
+    "recall": 0.9726,
+    "f1": 0.966,
+    "auc_roc": 0.9938,
+    "fpr": 0.033
+  },
+  "xgboost_lowfpr": {
+    "version": "1.0.0",
+    "accuracy": 0.9675,
+    "precision": 0.981,
+    "recall": 0.9452,
+    "f1": 0.9628,
+    "auc_roc": 0.9925,
+    "fpr": 0.0147
+  }
+}

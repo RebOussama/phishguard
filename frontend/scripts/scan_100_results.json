@@ -1,0 +1,1463 @@
+{
+  "summary": {
+    "total": 99,
+    "TP": 30,
+    "TN": 45,
+    "FP": 5,
+    "FN": 19
+  },
+  "results": [
+    {
+      "url": "https://twosistersbeing.com/cmd?AP___=\\tMicrosoft",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0085,
+      "negatives": [
+        "Domain_registeration_length"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://xtkrzyk.xyz/tmz/\\tMicrosoft",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://flabo.heteml.jp/miscs/unicredit/\\tUniCredit",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://datingdespite.co.kr/s/t/a/r/t/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.7921,
+      "negatives": [
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "Links_pointing_to_page"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://smbcvco.jp\\t三井住友銀行",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "'latin-1' codec can't encode characters in position 12-17: ordinal not in range(256)"
+      }
+    },
+    {
+      "url": "https://smbcvco.jp/1.asp\\t三井住友銀行",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 12-17: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "http://myau-qas.com/au/\\tau",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://upset-v006.ga/sharepointfile/Sharepoint/KOT.htm\\tMicrosoft",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://shinq-v006.ga/jesus/office/\\tOffice365",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://myau-qas.com/sb/\\tsoftbank",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://defend-accounts-recovery-supports-amazon.com/\\tAmazon",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://ht.ly/a4d230pglLH\\t三菱UFJニコス",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.556,
+      "negatives": [
+        "SSLfinal_State"
+      ],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 18-19: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://apple-appleid.com.helpdesk-jp.jstatement-64s32d.dynv6.net/user-info/?suhendra\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9988,
+      "negatives": [
+        "URL_Length",
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "web_traffic"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://apple-appleid.com.helpdesk-jp.jstatement-64s32d.dynv6.net/user-info/session/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9988,
+      "negatives": [
+        "URL_Length",
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "web_traffic"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://signinaccounts.confirmation-appleid.lnappurumanage.com/session/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9909,
+      "negatives": [
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://myrzlt.io/GN7xE\\tApple",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://aps.info-apple.acerzlt.com/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9913,
+      "negatives": [
+        "Shortining_Service",
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://www.iocollezionista.com/SAM.php\\tApple",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0085,
+      "negatives": [
+        "Domain_registeration_length"
+      ],
+      "details": {
+        "fetch_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "url": "http://ht.ly/9vNh30pglNG\\t三菱UFJニコス",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.556,
+      "negatives": [
+        "SSLfinal_State"
+      ],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 18-19: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://reviews-purchasesld.gotdns.ch/session/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9901,
+      "negatives": [
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11004] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://apple-appleid-apple-support-areajapan.helpdesk.support.php.suportery.org/jpserver/session/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9944,
+      "negatives": [
+        "URL_Length",
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://go2l.ink/1yzS\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.556,
+      "negatives": [
+        "SSLfinal_State"
+      ],
+      "details": {
+        "fetch_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "url": "https://everyssz.com/AmQRc\\tApple",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://applie.applieid-inc.com/\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9873,
+      "negatives": [
+        "Prefix_Suffix",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://myau-qas.com/dc/\\tNTT",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://myau-qas.com/dco/\\tNTT",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://www.potesv.com/\\tゆうちょ銀行",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 7-12: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://www.potesv.com/login/\\tゆうちょ銀行",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 13-18: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://biobeasts.ovh/routes/1/\\tASAHIネット",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 21-23: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://biobeasts.ovh/routes/2/\\tBAN-BANネットワークス",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 23-29: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://biobeasts.ovh/routes/4/\\tお仕事ピカラウェブメール",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "'ascii' codec can't encode characters in position 16-27: ordinal not in range(128)"
+      }
+    },
+    {
+      "url": "https://ivxiiixii.000webhostapp.com/ii/webmail.auone-net.jp/webmail.auone-net.jp/login/\\tau",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9709,
+      "negatives": [
+        "URL_Length",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "Links_pointing_to_page",
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11002] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://bit.ly/2YvQ2J9\\tau",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0215,
+      "negatives": [
+        "Shortining_Service"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+      }
+    },
+    {
+      "url": "https://tradewithpro.com/wp-includes/js/tinymce/plugins/compat3x/css/biz/sign/\\tDocuSign",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9539,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "Links_pointing_to_page"
+      ],
+      "details": {
+        "fetch_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "url": "https://slouis-rialland.eu/signature/doc-new\\tDocuSign",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9155,
+      "negatives": [
+        "Prefix_Suffix"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://www.amazenojp.com/\\tAmazon",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://awsompjpn.page.link/zBhvnq1xBGVSRBVt9\\tAmazon",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0085,
+      "negatives": [
+        "Domain_registeration_length"
+      ],
+      "details": {
+        "fetch_error": "HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "url": "https://ama2onauth-service.com/xnanon-v3-signja-jp/signin.php\\tAmazon",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9939,
+      "negatives": [
+        "Prefix_Suffix",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://myau-qas.com/id/\\tiD",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9999,
+      "negatives": [
+        "Prefix_Suffix",
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://com-ids64567.org/6Xpgy\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9917,
+      "negatives": [
+        "Prefix_Suffix",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "web_traffic"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://com-ids64567.org/PXojX\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9917,
+      "negatives": [
+        "Prefix_Suffix",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "web_traffic"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://appleid-appleupdatesec.com-ids92802.com/login\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9909,
+      "negatives": [
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://appleid-appleupdatesec.com-ids92802.com/IDMSWebAuth\\tApple",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9909,
+      "negatives": [
+        "Prefix_Suffix",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "http://mpfvoa.org/supports/Confirm/websc_signin/\\tPayPal",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9986,
+      "negatives": [
+        "SSLfinal_State",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "Links_pointing_to_page",
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "timed out"
+      }
+    },
+    {
+      "url": "http://x.co/144awE\\tPayPal",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.556,
+      "negatives": [
+        "SSLfinal_State"
+      ],
+      "details": {
+        "fetch_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "url": "https://www.fdgidg.com/\\tLINE",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://a2plvcpnl228350.prod.iad2.secureserver.net/~yooep21qd7xa/wp-admin/user/-/manage/home/\\tairbnb",
+      "expected": "phishing",
+      "predicted": "Phishing",
+      "probability": 0.9654,
+      "negatives": [
+        "URL_Length",
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email",
+        "age_of_domain",
+        "web_traffic",
+        "Links_pointing_to_page",
+        "Statistical_report"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://appleid.appledf.com/Page.php\\tApple",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0085,
+      "negatives": [
+        "Domain_registeration_length"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://sortliink.com/5CkOt",
+      "expected": "phishing",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://www.google.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0089,
+      "negatives": [],
+      "details": {
+        "Favicon": "//www.gstatic.com/images/branding/searchlogo/ico/favicon.ico",
+        "fetched_url": "https://www.google.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.wikipedia.org",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.004,
+      "negatives": [],
+      "details": {
+        "Favicon": "/static/favicon/wikipedia.ico",
+        "fetched_url": "https://www.wikipedia.org",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.microsoft.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0214,
+      "negatives": [
+        "Shortining_Service",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "//www.microsoft.com/favicon.ico?v2",
+        "fetched_url": "https://www.microsoft.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.amazon.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0182,
+      "negatives": [
+        "Favicon"
+      ],
+      "details": {
+        "fetched_url": "https://www.amazon.com",
+        "status": "202"
+      }
+    },
+    {
+      "url": "https://www.apple.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0641,
+      "negatives": [
+        "Favicon"
+      ],
+      "details": {
+        "fetched_url": "https://www.apple.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.facebook.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "url": "https://www.twitter.com",
+      "expected": "legitimate",
+      "predicted": "Phishing",
+      "probability": 0.7821,
+      "negatives": [
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "Abnormal_URL",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "//abs.twimg.com/favicons/twitter.3.ico",
+        "fetched_url": "https://x.com/",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.linkedin.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0057,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7aqj8e1x2rzsrca",
+        "fetched_url": "https://www.linkedin.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.reddit.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0461,
+      "negatives": [
+        "Shortining_Service",
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "https://www.redditstatic.com/shreddit/assets/favicon/64x64.png",
+        "fetched_url": "https://www.reddit.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.youtube.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0085,
+      "negatives": [],
+      "details": {
+        "Favicon": "https://www.youtube.com/s/desktop/5af4fee3/img/favicon_144x144.png",
+        "fetched_url": "https://www.youtube.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.bbc.co.uk",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0047,
+      "negatives": [
+        "having_Sub_Domain",
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "https://static.files.bbci.co.uk/core/website/assets/static/icons/favicon/bbc/favicon-32.d0dcfb7dcc.png",
+        "fetched_url": "https://www.bbc.co.uk",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.cnn.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+      }
+    },
+    {
+      "url": "https://www.nytimes.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0028,
+      "negatives": [
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "/vi-assets/static-assets/ios-default-homescreen-57x57-43808a4cd5333b648057a01624d84960.png",
+        "fetched_url": "https://www.nytimes.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.theguardian.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0161,
+      "negatives": [
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "https://static.guim.co.uk/images/favicon-32x32.ico",
+        "fetched_url": "https://www.theguardian.com/international",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.netflix.com",
+      "expected": "legitimate",
+      "predicted": "Phishing",
+      "probability": 0.8815,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.png",
+        "fetched_url": "https://www.netflix.com/dz-en/",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.paypal.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0041,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "https://www.paypalobjects.com/webstatic/icon/pp196.png",
+        "fetched_url": "https://www.paypal.com/dz/home",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.dropbox.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0053,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "https://cfl.dropboxstatic.com/static/metaserver/static/images/favicon.ico",
+        "fetched_url": "https://www.dropbox.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.wordpress.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0033,
+      "negatives": [
+        "Abnormal_URL",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "//0.gravatar.com/blavatar/653166773dc88127bd3afe0b6dfe5ea7?s=114&d=https%3A%2F%2Fs1.wp.com%2Fi%2Fwebclip.png",
+        "fetched_url": "https://wordpress.com/",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.shopify.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0053,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "https://cdn.shopify.com/b/shopify-brochure2-assets/193f18e4855704ef1716dc0cd750c1ee.png",
+        "fetched_url": "https://www.shopify.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.adobe.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "The read operation timed out"
+      }
+    },
+    {
+      "url": "https://www.stackoverflow.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0085,
+      "negatives": [
+        "Domain_registeration_length"
+      ],
+      "details": {
+        "fetch_error": "HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "url": "https://www.medium.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "url": "https://www.heroku.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0248,
+      "negatives": [],
+      "details": {
+        "Favicon": "https://www.heroku.com/wp-content/uploads/2025/01/apple-touch-icon-180x180-1.png?w=180",
+        "fetched_url": "https://www.heroku.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.cloudflare.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0238,
+      "negatives": [],
+      "details": {
+        "Favicon": "/favicon.ico",
+        "fetched_url": "https://www.cloudflare.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.mozilla.org",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0238,
+      "negatives": [],
+      "details": {
+        "Favicon": "https://www.mozilla.org/media/img/favicons/mozilla/favicon.d0be64e474b1.ico",
+        "fetched_url": "https://www.mozilla.org",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.oracle.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "url": "https://www.ibm.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.007,
+      "negatives": [
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "/content/dam/adobe-cms/default-images/apple-touch-icon-180x180.png",
+        "fetched_url": "https://www.ibm.com/us-en",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.salesforce.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0023,
+      "negatives": [
+        "Request_URL",
+        "Links_in_tags",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "/c2/public/app/favicon.ico",
+        "fetched_url": "https://www.salesforce.com/fr/?ir=1&bc=OTH",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.intuit.com",
+      "expected": "legitimate",
+      "predicted": "Phishing",
+      "probability": 0.8765,
+      "negatives": [
+        "Shortining_Service",
+        "URL_of_Anchor"
+      ],
+      "details": {
+        "Favicon": "https://www.intuit.com/oidam/intuit/ic/en_us/images/01-g/apple-touch-icon-152x152.png",
+        "fetched_url": "https://www.intuit.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.slack.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "IncompleteRead(132990 bytes read)"
+      }
+    },
+    {
+      "url": "https://www.tesla.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "url": "https://www.nike.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0015,
+      "negatives": [],
+      "details": {
+        "Favicon": "https://www.nike.com/apple-touch-icon-152x152-precomposed.png",
+        "fetched_url": "https://www.nike.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.uber.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "HTTP Error 406: Not Acceptable"
+      }
+    },
+    {
+      "url": "https://www.airbnb.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0053,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags"
+      ],
+      "details": {
+        "Favicon": "https://a0.muscache.com/pictures/airbnb-platform-assets/AirbnbPlatformAssets-Favicons/original/304e8c59-05df-4fab-9846-f69fd7f749b0.svg?im_w=240",
+        "fetched_url": "https://www.airbnb.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.booking.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0616,
+      "negatives": [
+        "Favicon"
+      ],
+      "details": {
+        "fetched_url": "https://www.booking.com",
+        "status": "202"
+      }
+    },
+    {
+      "url": "https://www.paypay.jp",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11002] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://www.rakuten.co.jp",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.02,
+      "negatives": [
+        "having_Sub_Domain"
+      ],
+      "details": {
+        "fetch_error": "The read operation timed out"
+      }
+    },
+    {
+      "url": "https://www.mitsubishi.co.jp",
+      "expected": "legitimate",
+      "predicted": "Phishing",
+      "probability": 0.8361,
+      "negatives": [
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error timed out>"
+      }
+    },
+    {
+      "url": "https://www.smbc.co.jp",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.02,
+      "negatives": [
+        "having_Sub_Domain"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+      }
+    },
+    {
+      "url": "https://www.meijijisho.co.jp",
+      "expected": "legitimate",
+      "predicted": "Phishing",
+      "probability": 0.8361,
+      "negatives": [
+        "having_Sub_Domain",
+        "Domain_registeration_length",
+        "Favicon",
+        "Request_URL",
+        "URL_of_Anchor",
+        "Links_in_tags",
+        "SFH",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "fetch_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      }
+    },
+    {
+      "url": "https://www.japanpost.jp",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+      }
+    },
+    {
+      "url": "https://www.yodobashi.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "The read operation timed out"
+      }
+    },
+    {
+      "url": "https://www.ntt.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0225,
+      "negatives": [
+        "Shortining_Service",
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "/favicon.ico",
+        "fetched_url": "https://www.ntt.com/index.html",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.softbank.jp",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0191,
+      "negatives": [],
+      "details": {
+        "fetch_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)>"
+      }
+    },
+    {
+      "url": "https://www.au.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0238,
+      "negatives": [
+        "SFH"
+      ],
+      "details": {
+        "Favicon": "/content/dam/au-com/common/icon/favicon.ico",
+        "fetched_url": "https://www.au.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.jpmorgan.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0032,
+      "negatives": [
+        "Redirect"
+      ],
+      "details": {
+        "Favicon": "/etc.clientlibs/cws/clientlibs/clientlib-base/resources/jpm/images/jpm-favicon-152.png",
+        "fetched_url": "https://www.jpmorgan.com/global",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.hsbc.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.004,
+      "negatives": [],
+      "details": {
+        "Favicon": "/apple-touch-icon-precomposed.png",
+        "fetched_url": "https://www.hsbc.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.chase.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0238,
+      "negatives": [],
+      "details": {
+        "Favicon": "/etc/designs/chase-ux/favicon-57.png",
+        "fetched_url": "https://www.chase.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.wellsfargo.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0053,
+      "negatives": [
+        "Favicon",
+        "Request_URL",
+        "Links_in_tags",
+        "SFH"
+      ],
+      "details": {
+        "Favicon": "https://www17.wellsfargomedia.com/assets/images/rwd/favicon_48x48.png",
+        "fetched_url": "https://www.wellsfargo.com",
+        "status": "200"
+      }
+    },
+    {
+      "url": "https://www.bankofamerica.com",
+      "expected": "legitimate",
+      "predicted": "Legitimate",
+      "probability": 0.0158,
+      "negatives": [
+        "Domain_registeration_length",
+        "Request_URL",
+        "Links_in_tags",
+        "Submitting_to_email"
+      ],
+      "details": {
+        "Favicon": "/homepage/spa-assets/images/assets-images-global-favicon-favicon-CSX8d65d6e4.ico",
+        "fetched_url": "https://www.bankofamerica.com",
+        "status": "200"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  @apply bg-gray-50 text-gray-900 font-sans;
+}
+
+.card {
+  @apply bg-white rounded-2xl border border-gray-200 shadow-sm p-6;
+}
+
+.btn-primary {
+  @apply bg-brand text-white px-4 py-2 rounded-lg font-semibold hover:bg-navy transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition-colors;
+}
+
+.badge-phishing {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700 font-semibold text-sm;
+}
+
+.badge-legitimate {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm;
+}
+
+.badge-unknown {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-gray-500 font-semibold text-sm;
+}
+
+.input {
+  @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand focus:border-transparent outline-none;
+}
+
+.select {
+  @apply w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-brand focus:border-transparent outline-none;
+}

@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard — Stop Phishing Before It Hits Your Team</title>
+  <meta name="description" content="PhishGuard is an ML-powered phishing detection platform with URL scanning, batch analysis, and SOC-ready reporting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #04090f;
+      --bg-1: #070e18;
+      --bg-2: #0b1627;
+      --surface: rgba(255,255,255,0.035);
+      --surface-hover: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.14);
+      --text: #eef2f8;
+      --text-muted: #8a9ab4;
+      --text-dim: #5c6e8a;
+      --accent: #00f5c4;
+      --accent-dim: rgba(0,245,196,0.12);
+      --accent-glow: rgba(0,245,196,0.22);
+      --blue: #4d9fff;
+      --blue-dim: rgba(77,159,255,0.12);
+      --danger: #ff5f57;
+      --warn: #ffb638;
+      --safe: #00e0a8;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --radius-xs: 8px;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(80px);
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,245,196,0.09), transparent 70%);
+      top: -200px; left: -150px;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(77,159,255,0.09), transparent 70%);
+      top: 100px; right: -100px;
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,245,196,0.06), transparent 70%);
+      bottom: 200px; left: 30%;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 9, 15, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0,245,196,0.2), rgba(77,159,255,0.2));
+      border: 1px solid rgba(0,245,196,0.25);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg { width: 18px; height: 18px; fill: var(--accent); }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    nav ul a {
+      display: block;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    nav ul a:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: var(--radius-xs);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      border-color: var(--border);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #030b0a;
+      border-color: var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 50px rgba(0,245,196,0.35);
+      background: #1ffbd0;
+    }
+
+    .btn-lg {
+      padding: 13px 28px;
+      font-size: 1rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-outline {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    /* ── HERO ── */
+    .hero-section {
+      padding: 96px 0 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(0,245,196,0.2);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      max-width: 18ch;
+      margin: 0 auto 24px;
+    }
+
+    h1 .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-note {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 72px 0;
+    }
+
+    .proof-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .proof-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .proof-stats {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .proof-stat {
+      text-align: center;
+    }
+
+    .proof-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+
+    .proof-stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .proof-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-wrap {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── FEATURE CARDS ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-icon.teal { background: rgba(0,245,196,0.1); border: 1px solid rgba(0,245,196,0.2); }
+    .feature-icon.teal svg { stroke: var(--accent); }
+    .feature-icon.blue { background: rgba(77,159,255,0.1); border: 1px solid rgba(77,159,255,0.2); }
+    .feature-icon.blue svg { stroke: var(--blue); }
+    .feature-icon.purple { background: rgba(160,120,255,0.1); border: 1px solid rgba(160,120,255,0.2); }
+    .feature-icon.purple svg { stroke: #a078ff; }
+    .feature-icon.warn { background: rgba(255,182,56,0.1); border: 1px solid rgba(255,182,56,0.2); }
+    .feature-icon.warn svg { stroke: var(--warn); }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── HERO DASHBOARD MOCKUP ── */
+    .mockup-section {
+      padding: 0 0 80px;
+    }
+
+    .mockup-container {
+      position: relative;
+    }
+
+    .mockup-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(var(--radius) + 2px);
+      background: linear-gradient(135deg, rgba(0,245,196,0.15), rgba(77,159,255,0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    .mockup-frame {
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mockup-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .titlebar-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .titlebar-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #febc2e; }
+    .dot-green { background: #28c840; }
+
+    .titlebar-url {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 380px;
+    }
+
+    .mockup-sidebar {
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .sidebar-section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 0 8px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .sidebar-nav li a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .sidebar-nav li.active a {
+      background: rgba(0,245,196,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0,245,196,0.15);
+    }
+
+    .sidebar-nav li a svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .mockup-main {
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .mockup-topbar h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-danger { background: rgba(255,95,87,0.12); border: 1px solid rgba(255,95,87,0.2); color: #ff8f89; }
+    .badge-safe { background: rgba(0,224,168,0.1); border: 1px solid rgba(0,224,168,0.2); color: #00e0a8; }
+    .badge-warn { background: rgba(255,182,56,0.1); border: 1px solid rgba(255,182,56,0.2); color: #ffb638; }
+
+    .scan-input-area {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .scan-input-area .url-text {
+      flex: 1;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .scan-result-card {
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,95,87,0.25);
+      background: linear-gradient(135deg, rgba(255,95,87,0.06), rgba(255,95,87,0.02));
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .confidence-bar-wrap {
+      margin-bottom: 12px;
+    }
+
+    .confidence-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .confidence-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff5f57, #ff8f57);
+      width: 84%;
+    }
+
+    .signal-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .signal-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+    }
+
+    .signal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-danger { background: var(--danger); }
+    .dot-warn { background: var(--warn); }
+    .dot-safe { background: var(--safe); }
+
+    .stat-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card-mini {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 12px;
+    }
+
+    .stat-card-mini .val {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stat-card-mini .lbl {
+      font-size: 0.73rem;
+      color: var(--text-dim);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .how-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .how-step {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .how-step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 1px solid rgba(0,245,196,0.2);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .step-body h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .step-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .how-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flow-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .flow-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .flow-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .flow-icon.teal { background: rgba(0,245,196,0.1); color: var(--accent); }
+    .flow-icon.blue { background: rgba(77,159,255,0.1); color: var(--blue); }
+    .flow-icon.green { background: rgba(0,224,168,0.1); color: var(--safe); }
+
+    .flow-item h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .flow-item p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 1.1rem;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .stars svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--warn);
+    }
+
+    .testimonial-card blockquote {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      flex-shrink: 0;
+    }
+
+    .av-1 { background: rgba(0,245,196,0.2); color: var(--accent); }
+    .av-2 { background: rgba(77,159,255,0.2); color: var(--blue); }
+    .av-3 { background: rgba(160,120,255,0.2); color: #a078ff; }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .author-info span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .pricing-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(0,245,196,0.3);
+      background: linear-gradient(180deg, rgba(0,245,196,0.06), rgba(0,245,196,0.02));
+      transform: translateY(-8px);
+      box-shadow: 0 0 60px rgba(0,245,196,0.08);
+    }
+
+    .pricing-card.featured:hover {
+      transform: translateY(-12px);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #030b0a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pricing-tier {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .pricing-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .price-amount small {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .price-note {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .pricing-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .pricing-features li svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--accent);
+      fill: none;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 80px 0;
+    }
+
+    .cta-box {
+      text-align: center;
+      padding: 72px 40px;
+      border-radius: calc(var(--radius) + 8px);
+      background: linear-gradient(135deg, rgba(0,245,196,0.08), rgba(77,159,255,0.08));
+      border: 1px solid rgba(0,245,196,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(0,245,196,0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      max-width: 22ch;
+      margin: 0 auto 16px;
+    }
+
+    .cta-box p {
+      max-width: 48ch;
+      margin: 0 auto 36px;
+      color: var(--text-muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--text-muted); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .pricing-card.featured { transform: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
+      .mockup-body { grid-template-columns: 1fr; }
+      .mockup-sidebar { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .features-grid { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -0.03em; }
+      .nav-links { display: none; }
+      .hero-section { padding: 64px 0 56px; }
+      .proof-inner { flex-direction: column; align-items: flex-start; }
+      .signal-list { grid-template-columns: 1fr; }
+      .stat-cards-row { grid-template-columns: repeat(2, 1fr); }
+      .cta-box { padding: 48px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="wrap">
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img" aria-label="PhishGuard shield">
+              <path d="M12 2 4 5v6c0 5.1 3.5 9.8 8 11 4.5-1.2 8-5.9 8-11V5l-8-3zm1 12.6V18h-2v-3.4a3.2 3.2 0 1 1 2 0z" />
+            </svg>
+          </span>
+          PhishGuard
+        </a>
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn btn-ghost" href="#pricing">View pricing</a>
+          <a class="btn btn-primary" href="/">Start free trial</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── HERO ── -->
+    <section class="hero-section">
+      <div class="wrap">
+        <div class="eyebrow animate">
+          <span class="eyebrow-dot"></span>
+          ML-powered phishing detection
+        </div>
+
+        <h1 class="animate delay-1">
+          Stop phishing <span class="accent-word">before</span> it hits your team.
+        </h1>
+
+        <p class="hero-lead animate delay-2">
+          PhishGuard gives security teams a clear, fast, and repeatable way to detect
+          phishing URLs — with confident verdicts, not just flags.
+        </p>
+
+        <div class="hero-actions animate delay-3">
+          <a class="btn btn-primary btn-lg" href="/">
+            Start free trial
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#screenshot">See it in action</a>
+        </div>
+
+        <p class="hero-note animate delay-3">No credit card required · 14-day free trial · Cancel anytime</p>
+      </div>
+    </section>
+
+    <!-- ── SOCIAL PROOF ── -->
+    <div class="wrap">
+      <div class="proof-bar">
+        <div class="proof-inner">
+          <span class="proof-label">Trusted by security-conscious teams</span>
+          <div class="proof-stats">
+            <div class="proof-stat">
+              <strong>12ms</strong>
+              <span>Avg. scan latency</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-stat">
+              <strong>99.1%</strong>
+              <span>Detection accuracy</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-stat">
+              <strong>50k+</strong>
+              <span>URLs scanned daily</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-stat">
+              <strong>&lt;5min</strong>
+              <span>Setup time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD MOCKUP ── -->
+    <section id="screenshot" class="mockup-section">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="label">Product</span>
+          <h2>Built for how analysts actually work</h2>
+          <p class="section-lead">A clean, fast interface that turns a suspicious link into a confident decision in seconds.</p>
+        </div>
+
+        <div class="mockup-container">
+          <div class="mockup-glow" aria-hidden="true"></div>
+          <div class="mockup-frame">
+            <div class="mockup-titlebar">
+              <div class="titlebar-dots" aria-hidden="true">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="titlebar-url">app.phishguard.io/scan</div>
+            </div>
+
+            <div class="mockup-body">
+              <div class="mockup-sidebar" aria-hidden="true">
+                <p class="sidebar-section-label">Navigation</p>
+                <ul class="sidebar-nav">
+                  <li class="active">
+                    <a href="#">
+                      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      URL Scanner
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#">
+                      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                      Dashboard
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#">
+                      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                      Batch Scan
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#">
+                      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      Reports
+                    </a>
+                  </li>
+                </ul>
+
+                <p class="sidebar-section-label">Recent</p>
+                <ul class="sidebar-nav">
+                  <li><a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>suspicious-login.io</a></li>
+                  <li><a href="#"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>paypal-secure.net</a></li>
+                </ul>
+              </div>
+
+              <div class="mockup-main" role="img" aria-label="PhishGuard dashboard mockup showing URL scan result">
+                <div class="mockup-topbar">
+                  <h3>Scan Result</h3>
+                  <span class="badge badge-danger">⚠ Phishing Detected</span>
+                </div>
+
+                <div class="scan-input-area">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c6e8a" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span class="url-text">suspicious-login.example.com/verify-account</span>
+                  <span class="badge badge-danger">High Risk</span>
+                </div>
+
+                <div class="scan-result-card">
+                  <div class="result-header">
+                    <span class="result-title">Risk Assessment</span>
+                    <span class="badge badge-danger">84.2% confidence</span>
+                  </div>
+
+                  <div class="confidence-bar-wrap">
+                    <div class="confidence-label">
+                      <span>Phishing probability</span>
+                      <span>84.2%</span>
+                    </div>
+                    <div class="confidence-track">
+                      <div class="confidence-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="signal-list">
+                    <div class="signal-item">
+                      <span class="signal-dot dot-danger"></span>
+                      Lookalike domain
+                    </div>
+                    <div class="signal-item">
+                      <span class="signal-dot dot-danger"></span>
+                      Suspicious redirect
+                    </div>
+                    <div class="signal-item">
+                      <span class="signal-dot dot-warn"></span>
+                      Urgency language
+                    </div>
+                    <div class="signal-item">
+                      <span class="signal-dot dot-warn"></span>
+                      Form data capture
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stat-cards-row">
+                  <div class="stat-card-mini">
+                    <span class="val" style="color:var(--safe)">12.4ms</span>
+                    <span class="lbl">Scan latency</span>
+                  </div>
+                  <div class="stat-card-mini">
+                    <span class="val">XGBoost</span>
+                    <span class="lbl">Model used</span>
+                  </div>
+                  <div class="stat-card-mini">
+                    <span class="val" style="color:var(--danger)">BLOCK</span>
+                    <span class="lbl">Recommendation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section id="features" class="section-wrap">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="label">Core capabilities</span>
+          <h2>Everything your team needs to stay ahead</h2>
+          <p class="section-lead">From single URL checks to batch triage and SOC-ready reporting — one platform, zero friction.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Single URL Detection</h3>
+            <p>Paste any suspicious link and get a structured verdict with confidence score, risk signals, and latency — in under 15ms.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </div>
+            <h3>Batch Processing</h3>
+            <p>Upload queues of URLs for fast, parallel triage. Prioritize the highest-risk threats and clear the backlog without manual effort.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3>SOC Dashboard</h3>
+            <p>Track scan trends, latency, analyst activity, and escalation history in a clean dashboard built for daily operations.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3>API-First Design</h3>
+            <p>Drop PhishGuard into your existing SIEM, ticketing system, or email gateway with a clean REST API and webhook support.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3>Audit-Ready Reports</h3>
+            <p>Generate stakeholder-ready PDF reports with risk summaries, scan counts, and trend analysis — export on demand.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Heuristic Fallback</h3>
+            <p>When the ML model is uncertain, PhishGuard's rule-based heuristic engine steps in — no missed verdict, no silent failures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section id="how-it-works" class="section-wrap" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="label">Operating flow</span>
+          <h2>From suspicious link to clear decision</h2>
+          <p class="section-lead">PhishGuard fits into how your team already works — no heavy deployment, no long onboarding.</p>
+        </div>
+
+        <div class="how-grid">
+          <div class="how-steps">
+            <div class="how-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <h3>Submit a URL</h3>
+                <p>Paste a suspicious link into the scanner, forward it via your email integration, or POST it directly to the API.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <h3>Extract signals</h3>
+                <p>PhishGuard parses the URL structure, page content, and behavioral patterns — flagging known phishing indicators in milliseconds.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <h3>Review the verdict</h3>
+                <p>Get a clear phishing or legitimate decision with confidence score, timing, and analyst notes ready to escalate or close.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <h3>Act and report</h3>
+                <p>Block, escalate, or mark as safe. Log it for your audit trail. Share a clean summary with leadership in one click.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="how-visual">
+            <div class="flow-item">
+              <div class="flow-icon teal">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <h4>User reports suspicious email</h4>
+                <p>Forwarded via inbox or API trigger</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+
+            <div class="flow-item">
+              <div class="flow-icon blue">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div>
+                <h4>PhishGuard scans the URL</h4>
+                <p>ML model + heuristic fallback · avg 12ms</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+
+            <div class="flow-item">
+              <div class="flow-icon green">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h4>Analyst reviews verdict</h4>
+                <p>Clear score, signals, and recommended action</p>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+
+            <div class="flow-item">
+              <div class="flow-icon teal">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div>
+                <h4>Report filed automatically</h4>
+                <p>Audit log updated · stakeholder summary ready</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="section-wrap" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="label">Testimonials</span>
+          <h2>Loved by security teams</h2>
+          <p class="section-lead">Analysts who deal with phishing every day rely on PhishGuard to keep triage fast and decisions clear.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote>"We cut our URL triage time in half. The verdicts are clear enough that junior analysts can act without escalating everything."</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar av-1">MR</div>
+              <div class="author-info">
+                <strong>Maya R.</strong>
+                <span>SOC Lead · FinTech company</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote>"The API integration took 20 minutes. Now every user-reported phish gets auto-scanned before it ever reaches an analyst's queue."</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar av-2">JT</div>
+              <div class="author-info">
+                <strong>James T.</strong>
+                <span>IT Security Manager · SaaS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <blockquote>"Leadership now gets a clean weekly report without me writing it manually. PhishGuard made security visible without adding overhead."</blockquote>
+            <div class="testimonial-author">
+              <div class="author-avatar av-3">SL</div>
+              <div class="author-info">
+                <strong>Sara L.</strong>
+                <span>CISO · Healthcare org</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRICING ── -->
+    <section id="pricing" class="section-wrap" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="label">Pricing</span>
+          <h2>Simple, transparent pricing</h2>
+          <p class="section-lead">Start free, scale as you grow. No hidden fees, no enterprise lock-in unless you want it.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <p class="pricing-tier">Starter</p>
+            <h3>For small teams</h3>
+            <div class="price-amount">$19 <small>/ mo</small></div>
+            <p class="price-note">Billed monthly. Cancel anytime.</p>
+            <div class="pricing-divider"></div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Single URL checks
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Up to 500 scans/month
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Basic dashboard
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Email support
+              </li>
+            </ul>
+            <a class="btn btn-outline" href="/">Get started free</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="popular-tag">Most popular</div>
+            <p class="pricing-tier">Growth</p>
+            <h3>For growing security teams</h3>
+            <div class="price-amount">$49 <small>/ mo</small></div>
+            <p class="price-note">Billed monthly. Cancel anytime.</p>
+            <div class="pricing-divider"></div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Everything in Starter
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Unlimited batch scans
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Full SOC dashboard
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                API access + webhooks
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Priority support
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="/">Start free trial</a>
+          </div>
+
+          <div class="pricing-card">
+            <p class="pricing-tier">Enterprise</p>
+            <h3>For larger organizations</h3>
+            <div class="price-amount" style="font-size: 2rem;">Custom</div>
+            <p class="price-note">Volume pricing + custom terms.</p>
+            <div class="pricing-divider"></div>
+            <ul class="pricing-features">
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Everything in Growth
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Custom integrations
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Advanced reporting
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Dedicated onboarding
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                SLA guarantee
+              </li>
+            </ul>
+            <a class="btn btn-outline" href="mailto:sales@phishguard.io">Contact sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA SECTION ── -->
+    <section class="cta-section">
+      <div class="wrap">
+        <div class="cta-box">
+          <span class="label">Get started today</span>
+          <h2>Your team deserves a faster way to handle phishing.</h2>
+          <p>Set up in minutes. No credit card required. See a real verdict on a real URL before you pay a thing.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="/">
+              Start free trial
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#pricing">View pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <a class="brand" href="#top" style="font-size: 0.95rem;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--accent)">
+                <path d="M12 2 4 5v6c0 5.1 3.5 9.8 8 11 4.5-1.2 8-5.9 8-11V5l-8-3zm1 12.6V18h-2v-3.4a3.2 3.2 0 1 1 2 0z" />
+              </svg>
+            </span>
+            PhishGuard
+          </a>
+          <span class="footer-copy">© 2025 PhishGuard. All rights reserved.</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Security</a>
+          <a href="mailto:support@phishguard.io">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
